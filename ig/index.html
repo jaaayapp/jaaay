@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>رسائل انستقرام جااي</title>
+<style>
+@font-face{font-family:T;font-weight:400;src:url(/ThmanyahSans-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:T;font-weight:700;src:url(/ThmanyahSans-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:T;font-weight:900;src:url(/ThmanyahSans-900.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{background:#0a0c0b;color:#f2f5f2;font:17px/1.6 T,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;padding:20px 16px 40px}
+.w{width:100%;max-width:520px;margin:0 auto}
+.lg{width:52px;height:52px;border-radius:14px;display:block;margin-bottom:14px}
+h1{font-size:25px;font-weight:900;line-height:1.25}
+.sub{color:#a3aca5;font-size:15px;margin:4px 0 16px}
+.how{background:#111412;border:1px solid #222824;border-radius:18px;padding:14px 16px;font-size:15px;color:#c9d0ca;margin-bottom:16px}
+.how ol{padding-inline-start:20px}
+.how b{color:#6ee07a}
+details{background:#111412;border:1px solid #222824;border-radius:18px;padding:12px 16px;margin-bottom:16px;font-size:15px}
+summary{cursor:pointer;font-weight:700;color:#f2f5f2}
+.msg{white-space:pre-wrap;color:#c9d0ca;margin-top:10px;line-height:1.75}
+.card{background:#111412;border:1px solid #222824;border-radius:20px;padding:16px;margin-bottom:12px;transition:opacity .2s}
+.card.done{opacity:.55}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.nm{font-weight:900;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.hd{color:#a3aca5;font-size:14px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.num{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid #222824;display:grid;place-items:center;color:#a3aca5;font-size:15px}
+.b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:14px;border:1px solid #6ee07a;background:#6ee07a;color:#0a140c;font:900 18px T,Tahoma,sans-serif;text-decoration:none;cursor:pointer}
+.b svg{width:22px;height:22px;flex:none}
+.row{display:flex;gap:8px;margin-top:8px}
+.s{flex:1;min-height:44px;border-radius:12px;border:1px solid #222824;background:#0a0c0b;color:#f2f5f2;font:700 15px T,Tahoma,sans-serif;cursor:pointer}
+.s[aria-pressed="true"]{border-color:#6ee07a;color:#6ee07a}
+.b:focus-visible,.s:focus-visible{outline:2px solid #6ee07a;outline-offset:2px}
+.st{color:#6ee07a;font-size:14px;min-height:1.2em;margin-top:6px}
+.cnt{color:#a3aca5;font-size:15px;margin-bottom:12px}
+.cnt b{color:#6ee07a}
+.err{background:#111412;border:1px solid #222824;border-radius:18px;padding:18px;color:#c9d0ca}
+</style>
+</head>
+<body>
+<main class="w">
+<img class="lg" src="/img/email/logo.png" alt="جااي" width="52" height="52">
+<h1 id="t">رسائل انستقرام جااي</h1>
+<p class="sub" id="sub"></p>
+<div class="how" id="how">
+<ol>
+<li>اضغط <b>«انسخ وافتح الخاص»</b>: تنسخ الرسالة وتفتح محادثة المقهى في انستقرام.</li>
+<li>في المحادثة: اضغط مطوّل على خانة الكتابة ← <b>لصق</b> ← إرسال.</li>
+<li>ارجع هنا واضغط <b>«أرسلت ✓»</b>.</li>
+</ol>
+<p style="margin-top:8px">لا تتجاوز <b>10 رسائل باليوم</b>، ووزّعها على اليوم (رسالتين أو ثلاث بالساعة بالكثير).</p>
+</div>
+<details id="tpl"><summary>نص الرسالة</summary><p class="msg" id="msg"></p></details>
+<p class="cnt" id="cnt"></p>
+<div id="list"></div>
+</main>
+<script>
+{
+const MSG=`السلام عليكم، حياكم الله 👋
+معكم فريق جااي.
+
+عندنا فكرة تريّح كاشير {المحل} وقت الزحمة: جوال العميل يصير هو البيجر، ولما يجهز طلبه يوصله تنبيه على جواله، بدون أجهزة ولا مناداة ولا تحميل تطبيق.
+
+النظام شغّال اليوم في مكس آيس بالجبيل وذا هبت بالخبر، والبيجر مجاني لفرعكم لين 500 طلب بالشهر.
+
+يناسبكم نرسل لكم فيديو قصير يوضح الفكرة؟`;
+const IG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+const $=i=>document.getElementById(i);
+const q=new URLSearchParams(location.hash.slice(1));
+const us=q.getAll('u'), ns=q.getAll('n'), day=(q.get('day')||'').replace(/\D/g,'').slice(0,2);
+const items=[];
+for(let i=0;i<us.length&&i<40;i++){
+  const u=(us[i]||'').trim().replace(/^@/,''), n=(ns[i]||'').trim().slice(0,80);
+  if(/^[A-Za-z0-9._]{1,30}$/.test(u)&&n) items.push({u,n});
+}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+const textFor=n=>MSG.split('{المحل}').join(n);
+function copy(t){
+  let ok=false;
+  try{
+    const a=document.createElement('textarea');
+    a.value=t;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+    document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);
+    ok=document.execCommand('copy');a.remove();
+  }catch(e){}
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>{},()=>{});ok=ok||!!navigator.clipboard}catch(e){}
+  return ok;
+}
+function count(){
+  const d=items.filter(x=>store.get('jig:'+x.u.toLowerCase())).length;
+  $('cnt').innerHTML='';
+  if(items.length>1){$('cnt').append('أرسلت ');const b=document.createElement('b');b.textContent=d+' من '+items.length;$('cnt').append(b)}
+}
+if(!items.length){
+  $('t').textContent='الرابط ناقص';
+  $('how').remove();$('tpl').remove();
+  const p=document.createElement('p');p.className='err';p.textContent='ارجع للملف واضغط «افتح الخاص» في صف المقهى، أو رابط قائمة اليوم.';
+  $('list').append(p);
+}else{
+  $('msg').textContent=MSG;
+  if(items.length===1){$('t').textContent=items[0].n;$('sub').textContent='رسالة انستقرام من جااي';$('tpl').open=true;$('msg').textContent=textFor(items[0].n)}
+  else{$('t').textContent=day?('قائمة اليوم '+day):'قائمة المقاهي';$('sub').textContent=items.length+' مقهى'}
+  items.forEach((x,i)=>{
+    const key='jig:'+x.u.toLowerCase();
+    const c=document.createElement('section');c.className='card';
+    const top=document.createElement('div');top.className='top';
+    const info=document.createElement('div');
+    const nm=document.createElement('div');nm.className='nm';nm.textContent=x.n;
+    const hd=document.createElement('div');hd.className='hd';hd.textContent='@'+x.u;
+    info.append(nm,hd);
+    const num=document.createElement('span');num.className='num';num.textContent=String(i+1);
+    top.append(info,num);
+    const a=document.createElement('a');a.className='b';a.href='https://ig.me/m/'+encodeURIComponent(x.u);a.rel='noopener noreferrer';
+    a.innerHTML=IG;a.append('انسخ وافتح الخاص');
+    const st=document.createElement('p');st.className='st';st.setAttribute('role','status');
+    a.addEventListener('click',()=>{st.textContent=copy(textFor(x.n))?'✓ انسخت الرسالة، الصقها في المحادثة':'افتح المحادثة، وانسخ الرسالة من «نسخ الرسالة»'});
+    const row=document.createElement('div');row.className='row';
+    const cp=document.createElement('button');cp.type='button';cp.className='s';cp.textContent='نسخ الرسالة فقط';
+    cp.addEventListener('click',()=>{st.textContent=copy(textFor(x.n))?'✓ انسخت الرسالة':'ما قدرت أنسخ، افتح «نص الرسالة» فوق وانسخه'});
+    const dn=document.createElement('button');dn.type='button';dn.className='s';
+    const paint=()=>{const on=!!store.get(key);dn.setAttribute('aria-pressed',on);dn.textContent=on?'أرسلت ✓':'أرسلت؟';c.classList.toggle('done',on);count()};
+    dn.addEventListener('click',()=>{store.set(key,store.get(key)?'':new Date().toISOString().slice(0,10));paint()});
+    row.append(cp,dn);
+    c.append(top,a,row,st);$('list').append(c);paint();
+  });
+}
+}
+</script>
+</body>
+</html>
