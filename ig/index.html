@@ -69,12 +69,19 @@ const MSG=`السلام عليكم، حياكم الله 👋
 يناسبكم نرسل لكم فيديو قصير يوضح الفكرة؟`;
 const IG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
 const $=i=>document.getElementById(i);
-const q=new URLSearchParams(location.hash.slice(1));
-const us=q.getAll('u'), ns=q.getAll('n'), day=(q.get('day')||'').replace(/\D/g,'').slice(0,2);
-const items=[];
-for(let i=0;i<us.length&&i<40;i++){
-  const u=(us[i]||'').trim().replace(/^@/,''), n=(ns[i]||'').trim().slice(0,80);
-  if(/^[A-Za-z0-9._]{1,30}$/.test(u)&&n) items.push({u,n});
+// The outreach list, numbered as in the Sheet's «انستقرام» tab (column م): [handle, name used in the message, day]
+const LIST=[["mghlzmn","AlZaman AlJameel Cafe",1],["astrocafe.sa","Astro Cafe",1],["_buzz.sa","Buzz Cafe",1],["cafecito.sa","Cafecito",1],["canopy.sa","Canopy",1],["ssolcafe","Coffee Sol نغم",1],["dotbakerycafe","DOT. Bakery & Café",1],["darts.cafe","Darts",1],["flamingo.khobar","Flamingo",1],["gc.kfj","GRAV CAFE قراف كافيه",1],["goldenparkcafe","Golden Park Cafe",2],["halcyon.ksa","Halcyon Cafe",2],["imaginelounge","Imagine Lounge",2],["jcoffee.sa","Jasmine",2],["kaldin.1","Kaldin Coffee",2],["khobar101","Khobar 101",2],["koffiqa","Koffiqa Coffee Roasters",2],["lluvia_ksa","LLuvia",2],["lereve_sa","Le Rêve",2],["mezalcoffee","Mezal",2],["cafemustang","Mustang Cafe",3],["nmarch.sa","N'march",3],["nourmeesh.sa","Nourmeesh Villa",3],["ondifference","ON Difference",3],["partcafe.sa","PART COFFEE HOUSE",3],["rosariocafesa","Rosario Cafe",3],["santcafe.sa","Sant",3],["specialo2","Special O2 Cafe",3],["spirithubcafe","Spirithub",3],["sword.coffee","Sword",3],["the.b.a.k.e.r.y.sa","THE ― Bakery & Café",4],["the3rdplace.me","The 3rd Place",4],["coffeehub.sa","The Hub",4],["unleash.cafe","Unleash Coffee",4],["yellowdoorscafe","Yellow Doors Cafe",4],["zoyacoffee","Zoya",4],["oob.coffee","اوب كافيه",4],["branch_house.sa","برانش هاوس",4],["bakerista.sa","بيكريستا",4],["tarfay.sa","تَرفيّ",4],["fishawi.sa","فيشاوي",5],["tropical_ksa","مقهى تروبيكال",5],["mor.cafesa","مُر",5],["tea.leaves__","Tea Leaves",5],["wm.bakery","White Mountain",5],["017.cafe","017 Cafe",5],["3gram.coffee","3 Gram",5],["artcafe_ksa","Art Café",5],["bosscafe.sa","BOSS CAFE",5],["ballet.ksa","Ballet Coffee",5]];
+const sq=new URLSearchParams(location.search), q=new URLSearchParams(location.hash.slice(1));
+const items=[];let day='';
+const num=v=>{const x=parseInt(String(v||'').replace(/\D/g,''),10);return isFinite(x)?x:0};
+if(sq.get('d')){day=String(num(sq.get('d')));LIST.forEach(x=>{if(String(x[2])===day)items.push({u:x[0],n:x[1]})})}
+else if(sq.get('c')){const x=LIST[num(sq.get('c'))-1];if(x)items.push({u:x[0],n:x[1]})}
+else{
+  const us=q.getAll('u'), ns=q.getAll('n');day=(q.get('day')||'').replace(/\D/g,'').slice(0,2);
+  for(let i=0;i<us.length&&i<40;i++){
+    const u=(us[i]||'').trim().replace(/^@/,''), n=(ns[i]||'').trim().slice(0,80);
+    if(/^[A-Za-z0-9._]{1,30}$/.test(u)&&n) items.push({u,n});
+  }
 }
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 const textFor=n=>MSG.split('{المحل}').join(n);
