@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>إيميل جااي</title>
+<style>
+@font-face{font-family:T;font-weight:400;src:url(/ThmanyahSans-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:T;font-weight:700;src:url(/ThmanyahSans-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:T;font-weight:900;src:url(/ThmanyahSans-900.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{background:#0a0c0b;color:#f2f5f2;font:17px/1.6 T,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
+.c{width:100%;max-width:480px;background:#111412;border:1px solid #222824;border-radius:24px;padding:28px 24px}
+.lg{width:56px;height:56px;border-radius:14px;display:block;margin-bottom:18px}
+h1{font-size:26px;font-weight:900;line-height:1.25}
+.to{color:#a3aca5;margin:6px 0 22px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;border:1px solid #222824;background:#0a0c0b;color:#f2f5f2;font:700 18px T,Tahoma,sans-serif;text-decoration:none;margin-bottom:10px;cursor:pointer}
+.b.p{background:#6ee07a;border-color:#6ee07a;color:#0a140c;font-weight:900}
+.b:focus-visible{outline:2px solid #6ee07a;outline-offset:2px}
+.h{color:#a3aca5;font-size:15px;margin-top:14px}
+.h b{color:#6ee07a}
+#ok{color:#6ee07a;font-size:15px;min-height:1.3em;margin-top:6px}
+</style>
+</head>
+<body>
+<main class="c">
+<img class="lg" src="/img/email/logo.png" alt="جااي" width="56" height="56">
+<h1 id="t">إيميل جااي</h1>
+<p class="to" id="to"></p>
+<div id="btns"></div>
+<p class="h">بعد ما يفتح الإيميل: أرفق <b>صورة العرض</b> وأرسل، وبعدها غيّر الحالة في الملف إلى <b>«تم الإرسال»</b>.</p>
+<p id="ok" role="status"></p>
+</main>
+<script>
+{
+const SUBJ='فكرة تريح كاشير {المحل} وقت الزحمة';
+const BODY=`السلام عليكم فريق {المحل}،
+
+معكم فريق جااي، ونظامنا شغّال اليوم في مكس آيس بالجبيل وذا هبت بالخبر.
+
+حبينا نعرض على {المحل} شي يريح الكاشير وقت الزحمة: جااي يخلي جوال العميل هو البيجر. يمسح الباركود عند الكاشير ويطلع له رقم طلبه، ولما يجهز طلبه يوصله تنبيه على جواله حتى لو الشاشة مقفّلة. بدون أجهزة، وبدون ما يحمّل تطبيق.
+
+البيجر مجاني لفرعكم لين 500 طلب بالشهر، وتسجّلون بأنفسكم من jaaay.net وتشغّلونه خلال دقايق. وإذا تبون، فيه منيو إلكتروني وطلب من السيارة وبطاقات ولاء.
+
+فيديو دقيقة ونص يوضح الفكرة: https://jaaay.net/#video
+
+إذا يهمكم، ردّوا على هالإيميل أو كلمونا واتساب 0531115706. وإذا ما يهمكم، ردّوا بـ«لا» وما نراسلكم مرة ثانية.
+
+فريق جااي
+jaaay.net`;
+const q=new URLSearchParams(location.hash.slice(1));
+const e=(q.get('e')||'').trim(), n=(q.get('n')||'').trim();
+const $=i=>document.getElementById(i);
+const okMail=/^[^\s@<>"'(),;:]+@[^\s@<>"'(),;:]+\.[^\s@<>"'(),;:]+$/.test(e);
+if(!okMail||!n){
+  $('t').textContent='الرابط ناقص';
+  $('to').textContent='ارجع للملف واضغط «افتح الإيميل» في صف المحل.';
+}else{
+  const s=SUBJ.replaceAll('{المحل}',n), b=BODY.replaceAll('{المحل}',n), E=encodeURIComponent;
+  $('t').textContent='إيميل '+n;
+  $('to').textContent=e;
+  const touch=matchMedia('(pointer:coarse)').matches;
+  const links=[
+    ['افتح في تطبيق الإيميل','mailto:'+e+'?subject='+E(s)+'&body='+E(b),touch],
+    ['افتح في Gmail','https://mail.google.com/mail/?view=cm&fs=1&to='+E(e)+'&su='+E(s)+'&body='+E(b),!touch],
+    ['افتح في Outlook','https://outlook.live.com/mail/0/deeplink/compose?to='+E(e)+'&subject='+E(s)+'&body='+E(b),false]
+  ];
+  links.sort((x,y)=>y[2]-x[2]);
+  const box=$('btns');
+  for(const [label,href,main] of links){
+    const a=document.createElement('a');
+    a.className='b'+(main?' p':'');a.href=href;a.textContent=label;
+    if(href.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer'}
+    box.appendChild(a);
+  }
+  const img=document.createElement('a');
+  img.className='b';img.href='/img/email/offer.jpg';img.download='عرض جااي للإيميل.jpg';img.textContent='حمّل صورة العرض';
+  box.appendChild(img);
+  const cp=document.createElement('button');
+  cp.className='b';cp.type='button';cp.textContent='انسخ نص الإيميل';
+  cp.addEventListener('click',async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(b);ok=true}catch(x){
+      const t=document.createElement('textarea');t.value=b;document.body.appendChild(t);t.select();
+      try{ok=document.execCommand('copy')}catch(y){}t.remove();
+    }
+    $('ok').textContent=ok?'تم نسخ النص.':'ما قدرت أنسخ النص.';
+  });
+  box.appendChild(cp);
+}
+}
+</script>
+</body>
+</html>
